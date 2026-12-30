@@ -12,6 +12,8 @@ each entry names the SuperEmbedder and SuperSLM releases it vendors.
 
 - **The MCP toolset and the example project now need Unreal Engine 5.9.** The toolset returns
   `UAsyncFunctionResultString`, which replaces `UToolCallAsyncResultString` in 5.9. 1.0.1 is the latest release for 5.8.
+- **The MCP plugin compiles in a project that turns shared precompiled headers off** (`bUseSharedPCHs = false`). One
+  include was missing.
 - Checked on 5.9 (Windows x64, source build, editor without a renderer): the three MCP automation tests, one of which
   encodes and ranks text with the published model. Not run on 5.9: a Shipping build and a packaged game.
 
