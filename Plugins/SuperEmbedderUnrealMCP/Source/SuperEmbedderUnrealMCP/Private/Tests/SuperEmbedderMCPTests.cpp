@@ -10,7 +10,7 @@
 //   twice gives one digest and a summary, never the whole vector; QueryText against a run-time set of three
 //   rows returns them ranked, best first, with their texts; ValidateSets answers.
 //
-// Asynchronous tools return a pending UToolCallAsyncResultString, so a cell is a chain of latent commands
+// Asynchronous tools return a pending UAsyncFunctionResultString, so a cell is a chain of latent commands
 // that waits one frame at a time for bIsComplete, with a deadline that turns a result that never completes
 // into a named failure, never a hang or a pass. A success completes with SetValue (a JSON object) and an empty
 // Error; a failure with SetError and no Value.
@@ -28,7 +28,7 @@
 #include "SuperEmbedderSubsystem.h"
 #include "SuperEmbedderToolset.h"
 #include "SuperEmbedderVectorSet.h"
-#include "ToolsetRegistry/ToolCallAsyncResultString.h"
+#include "AsyncFunctionResult/AsyncFunctionResultString.h"
 #include "UObject/StrongObjectPtr.h"
 
 namespace
@@ -50,7 +50,7 @@ namespace
 
 	struct FAwaitedTool
 	{
-		TStrongObjectPtr<UToolCallAsyncResultString> Pending;
+		TStrongObjectPtr<UAsyncFunctionResultString> Pending;
 		double DeadlineSeconds = 0.0;
 		bool bCompleted = false;
 		FString Value;
@@ -63,12 +63,12 @@ namespace
 	}
 
 	/** Starts a tool in one latent command and waits for its result in the next. */
-	void EnqueueToolAwait(FAutomationTestBase* Test, const FString& Label, TFunction<UToolCallAsyncResultString*()> Start,
+	void EnqueueToolAwait(FAutomationTestBase* Test, const FString& Label, TFunction<UAsyncFunctionResultString*()> Start,
 		TSharedRef<FAwaitedTool> Out, double TimeoutSeconds)
 	{
 		ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([Test, Label, Start, Out, TimeoutSeconds]()
 		{
-			UToolCallAsyncResultString* Result = Start();
+			UAsyncFunctionResultString* Result = Start();
 			if (Result == nullptr)
 			{
 				Test->AddError(FString::Printf(TEXT("%s: the tool returned no result object"), *Label));
@@ -122,7 +122,7 @@ namespace
 	}
 
 	/** A refusal that completes inside the call: no encoder, no frame. */
-	void ExpectImmediateError(FAutomationTestBase* Test, const FString& Label, UToolCallAsyncResultString* Result, const FString& Contains)
+	void ExpectImmediateError(FAutomationTestBase* Test, const FString& Label, UAsyncFunctionResultString* Result, const FString& Contains)
 	{
 		if (!Test->TestNotNull(*FString::Printf(TEXT("%s returns a result object"), *Label), Result))
 		{

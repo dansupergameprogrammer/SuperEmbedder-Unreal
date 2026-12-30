@@ -1,13 +1,16 @@
 # SuperEmbedder for Unreal Engine
 
 **Text to embedding vectors inside your game, on the player's CPU.** SuperEmbedder-Unreal is the Unreal
-Engine 5.8 integration of [SuperEmbedder](https://github.com/dansupergameprogrammer/SuperEmbedder), a
+Engine 5.9 integration of [SuperEmbedder](https://github.com/dansupergameprogrammer/SuperEmbedder), a
 library that turns text into embedding vectors whose bytes do not depend on the compiler, the optimisation
 level or the CPU's vector width. The plugin runs every encode off the game thread, keeps the vectors in
 vector sets you can bake in the editor, and ranks them by cosine similarity, so your game can find the
 rows nearest in meaning to what the player typed.
 
 It needs no server, API key or internet connection. The model files ship with your game.
+
+> **Experimental pre-release for Unreal Engine 5.9.** This version needs UE 5.9 and does not build on 5.8. For 5.8, use
+> [v1.0.1](https://github.com/dansupergameprogrammer/SuperEmbedder-Unreal/releases/tag/v1.0.1). It has had a short editor test run on UE 5.9 on Windows x64 and no Shipping, packaging or rendering test there.
 
 > **Status: 1.0.** Built and tested on Windows x64 with UE 5.8 (a source build of the engine) and MSVC.
 > The plugin's build is **not a certified SuperEmbedder build** (see [Certified or not](#certified-or-not)):
@@ -58,8 +61,8 @@ which the plugin shares one engine copy with SuperSLM-Unreal.
 
 ## Requirements
 
-- Unreal Engine 5.8. Tested on a source build of the engine; a launcher install has not been tested.
-- Windows x64 and the Visual Studio toolchain UE 5.8 requires (tested with MSVC 14.44). The plugin's
+- Unreal Engine 5.9. Tested on a source build of the engine; a launcher install has not been tested.
+- Windows x64 and the Visual Studio toolchain UE 5.9 requires (tested with MSVC 14.44). The plugin's
   modules are Win64-only. A C++ project: the plugin compiles from source.
 - The engine-free parts (the encode service, the cache, vector sets, similarity, and the renamed engine
   copy) also build and pass their tests on Linux x64 with GCC 13.3, outside Unreal. That is a host test of

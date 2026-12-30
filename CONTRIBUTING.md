@@ -2,7 +2,7 @@
 
 ## Scope
 
-This repository is the Unreal Engine 5.8 integration of SuperEmbedder. The library lives in the
+This repository is the Unreal Engine 5.9 integration of SuperEmbedder. The library lives in the
 [SuperEmbedder repository](https://github.com/dansupergameprogrammer/SuperEmbedder) and the engine under it in the
 [SuperSLM repository](https://github.com/dansupergameprogrammer/SuperSLM). Both are vendored, at pinned release
 tags, under `Plugins/SuperEmbedderUnreal/Source/ThirdParty/`.
@@ -25,7 +25,7 @@ is proposed upstream on its own merits.
 
 ## Building
 
-Unreal Engine 5.8 on Windows x64 with its Visual Studio toolchain. Open `ExampleProject/ExampleProject.uproject`,
+Unreal Engine 5.9 on Windows x64 with its Visual Studio toolchain. Open `ExampleProject/ExampleProject.uproject`,
 which finds the plugins in `Plugins/` through `"AdditionalPluginDirectories": ["../Plugins"]`, and build when
 prompted, or:
 

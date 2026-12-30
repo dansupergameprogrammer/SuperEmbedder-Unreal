@@ -43,7 +43,7 @@ def test_the_tools_are_the_plans_five_and_no_other():
 
 def test_the_asynchronous_tools_return_a_pending_result_and_the_others_a_string():
     for name, returned in tools():
-        expected = "UToolCallAsyncResultString*" if name in ASYNC_TOOLS else "FString"
+        expected = "UAsyncFunctionResultString*" if name in ASYNC_TOOLS else "FString"
         assert returned.replace(" ", "") == expected, (name, returned)
 
 

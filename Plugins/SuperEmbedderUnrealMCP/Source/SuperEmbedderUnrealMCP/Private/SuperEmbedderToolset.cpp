@@ -13,14 +13,14 @@
 #include "SuperEmbedderSubsystem.h"
 #include "SuperEmbedderTypes.h"
 #include "SuperEmbedderVectorSet.h"
-#include "ToolsetRegistry/ToolCallAsyncResultString.h"
+#include "AsyncFunctionResult/AsyncFunctionResultString.h"
 #include "UObject/StrongObjectPtr.h"
 #include "UObject/UObjectIterator.h"
 
 // Every result is compact JSON. Tools are called on the game thread, where the ToolsetRegistry dispatches
 // them. EncoderStatus and ListSets answer synchronously, and a failure is an {"error": "..."} object (the
 // SuperFAISS toolset's convention). EncodeText, QueryText and ValidateSets return a pending
-// UToolCallAsyncResultString and never wait on the game thread (the SuperSLM toolset's convention): the
+// UAsyncFunctionResultString and never wait on the game thread (the SuperSLM toolset's convention): the
 // subsystem delivers every encode and ranking on a later game-thread tick, and the result is completed
 // there, with SetValue on success and SetError on failure, so an MCP client sees a tool error.
 namespace
@@ -43,11 +43,11 @@ namespace
 
 	// A pending result and the reference that keeps it alive until it completes (the registry's future
 	// handler does not keep it alive). Copyable, so the subsystem's TFunction callbacks can capture it.
-	using FPendingResult = TStrongObjectPtr<UToolCallAsyncResultString>;
+	using FPendingResult = TStrongObjectPtr<UAsyncFunctionResultString>;
 
 	FPendingResult NewPendingResult()
 	{
-		return FPendingResult(NewObject<UToolCallAsyncResultString>());
+		return FPendingResult(NewObject<UAsyncFunctionResultString>());
 	}
 
 	// The most rows one QueryText returns. Declared, not derived: a ranking of 1,000 rows is already more
@@ -268,7 +268,7 @@ FString USuperEmbedderToolset::EncoderStatus()
 	return ToJson(Object);
 }
 
-UToolCallAsyncResultString* USuperEmbedderToolset::EncodeText(const FString& Text)
+UAsyncFunctionResultString* USuperEmbedderToolset::EncodeText(const FString& Text)
 {
 	const FPendingResult Result = NewPendingResult();
 	WithReadyEncoder(Result, [Result, Text](USuperEmbedderSubsystem* Subsystem, FHold Hold)
@@ -294,7 +294,7 @@ UToolCallAsyncResultString* USuperEmbedderToolset::EncodeText(const FString& Tex
 	return Result.Get();
 }
 
-UToolCallAsyncResultString* USuperEmbedderToolset::QueryText(const FString& SetPath, const FString& Text, int32 K)
+UAsyncFunctionResultString* USuperEmbedderToolset::QueryText(const FString& SetPath, const FString& Text, int32 K)
 {
 	const FPendingResult Result = NewPendingResult();
 	if (K < 1 || K > kMaxK)
@@ -407,7 +407,7 @@ FString USuperEmbedderToolset::ListSets()
 	return ToJson(Object);
 }
 
-UToolCallAsyncResultString* USuperEmbedderToolset::ValidateSets()
+UAsyncFunctionResultString* USuperEmbedderToolset::ValidateSets()
 {
 	const FPendingResult Result = NewPendingResult();
 	WithReadyEncoder(Result, [Result](USuperEmbedderSubsystem* Subsystem, FHold Hold)

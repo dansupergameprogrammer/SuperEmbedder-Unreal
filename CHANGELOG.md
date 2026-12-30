@@ -4,6 +4,17 @@ All notable changes to SuperEmbedder-Unreal are recorded here. Versions follow t
 `Plugins/SuperEmbedderUnreal/SuperEmbedderUnreal.uplugin`. The plugin versions independently of SuperEmbedder;
 each entry names the SuperEmbedder and SuperSLM releases it vendors.
 
+## 1.0.2 - Unreleased
+
+**Vendored:** SuperEmbedder `v1.0.0` and SuperSLM `v1.18.1`, unchanged. Vector sets baked with 1.0.x stay valid.
+
+### Changed
+
+- **The MCP toolset and the example project now need Unreal Engine 5.9.** The toolset returns
+  `UAsyncFunctionResultString`, which replaces `UToolCallAsyncResultString` in 5.9. 1.0.1 is the latest release for 5.8.
+- Checked on 5.9 (Windows x64, source build, editor without a renderer): the three MCP automation tests, one of which
+  encodes and ranks text with the published model. Not run on 5.9: a Shipping build and a packaged game.
+
 ## 1.0.1 - 2026-11-07
 
 **Vendored:** SuperEmbedder `v1.0.0` and SuperSLM `v1.18.1`, unchanged. Vector sets baked with 1.0.0 stay valid.

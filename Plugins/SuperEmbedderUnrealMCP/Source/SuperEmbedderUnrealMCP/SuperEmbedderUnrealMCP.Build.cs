@@ -22,6 +22,7 @@ public class SuperEmbedderUnrealMCP : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
 			"AssetRegistry",
+			"AsyncFunctionResult",
 			"Json",
 			"SuperEmbedderUnreal",
 			"SuperEmbedderUnrealEditor", // FSuperEmbedderValidate

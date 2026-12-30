@@ -1,5 +1,6 @@
 #include "SuperEmbedderBake.h"
 
+#include "AssetRegistry/AssetData.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "AssetRegistry/IAssetRegistry.h"
 #include "Containers/Ticker.h"
@@ -15,7 +16,6 @@
 #include "SuperEmbedderBlueprintLibrary.h"
 #include "SuperEmbedderSubsystem.h"
 #include "SuperEmbedderVectorSet.h"
-#include "AssetRegistry/AssetData.h"
 
 #define LOCTEXT_NAMESPACE "SuperEmbedderBake"
 

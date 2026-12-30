@@ -34,7 +34,7 @@ def ini(name):
 def test_the_project_finds_its_plugins_in_the_top_level_plugins_folder():
     uproject = json.loads((PROJECT / "ExampleProject.uproject").read_text(encoding="utf-8"))
     assert uproject["AdditionalPluginDirectories"] == ["../Plugins"]
-    assert uproject["EngineAssociation"] == "5.8"
+    assert uproject["EngineAssociation"] == "5.9"
     assert {"Name": "SuperEmbedderUnreal", "Enabled": True} in uproject["Plugins"]
     assert [m["Name"] for m in uproject["Modules"]] == ["ExampleProject"]
 

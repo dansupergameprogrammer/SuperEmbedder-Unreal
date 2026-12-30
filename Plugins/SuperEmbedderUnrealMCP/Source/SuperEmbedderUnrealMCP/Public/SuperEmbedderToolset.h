@@ -6,7 +6,7 @@
 
 #include "SuperEmbedderToolset.generated.h"
 
-class UToolCallAsyncResultString;
+class UAsyncFunctionResultString;
 
 // Maintainer notes, kept out of the class tooltip: the toolset follows SuperFAISSUnrealMCP's shape (a
 // UCLASS of reflected AICallable statics) and SuperSLMUnrealMCP's asynchronous results. Do not wrap it in
@@ -21,7 +21,7 @@ class UToolCallAsyncResultString;
  *
  * Threads. The ToolsetRegistry calls every tool on the game thread. EncoderStatus and ListSets answer
  * synchronously; a failure is an {"error": "..."} object. EncodeText, QueryText and ValidateSets return a
- * pending UToolCallAsyncResultString at once and never wait on the game thread: the encodes run on the
+ * pending UAsyncFunctionResultString at once and never wait on the game thread: the encodes run on the
  * encoder's own workers. The result is completed on a later game-thread tick, with SetValue and the JSON
  * the tool describes on success, and with SetError and a message naming the refusal on failure.
  *
@@ -54,7 +54,7 @@ public:
 	 * QueryTooLong (over the token bound), InvalidUtf8, EmptyText, QueueFull, EncoderNotReady and so on.
 	 */
 	UFUNCTION(meta = (AICallable), Category = "SuperEmbedder")
-	static UToolCallAsyncResultString* EncodeText(const FString& Text);
+	static UAsyncFunctionResultString* EncodeText(const FString& Text);
 
 	/**
 	 * Top-K against a named vector set: encodes Text as a query (opening the encoder first if none is
@@ -67,7 +67,7 @@ public:
 	 * (FingerprintMismatch). An unloaded asset is loaded asynchronously. Read-only.
 	 */
 	UFUNCTION(meta = (AICallable), Category = "SuperEmbedder")
-	static UToolCallAsyncResultString* QueryText(const FString& SetPath, const FString& Text, int32 K = 10);
+	static UAsyncFunctionResultString* QueryText(const FString& SetPath, const FString& Text, int32 K = 10);
 
 	/**
 	 * Lists every vector set: each asset in the project (loaded to read its rows, so the first call can
@@ -87,5 +87,5 @@ public:
 	 * project's sets. Read-only.
 	 */
 	UFUNCTION(meta = (AICallable), Category = "SuperEmbedder")
-	static UToolCallAsyncResultString* ValidateSets();
+	static UAsyncFunctionResultString* ValidateSets();
 };

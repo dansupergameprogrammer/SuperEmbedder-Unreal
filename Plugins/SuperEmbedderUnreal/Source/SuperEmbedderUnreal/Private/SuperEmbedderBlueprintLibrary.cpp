@@ -1,6 +1,7 @@
 #include "SuperEmbedderBlueprintLibrary.h"
 
 #include "Engine/DataTable.h"
+#include "UObject/Package.h"
 #include "UObject/TextProperty.h"
 #include "UObject/UnrealType.h"
 
@@ -12,7 +13,6 @@
 #include "SuperEmbedderVectorSetCore.h"
 
 #include <unordered_set>
-#include "UObject/Package.h"
 
 namespace
 {

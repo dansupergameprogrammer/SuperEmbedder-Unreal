@@ -1,6 +1,6 @@
 # SuperEmbedder For Unreal Engine (plugin)
 
-The Unreal Engine 5.8 plugin that turns text into SuperEmbedder embedding vectors on the CPU, off the game
+The Unreal Engine 5.9 plugin that turns text into SuperEmbedder embedding vectors on the CPU, off the game
 thread: an encoder subsystem, vector sets with exact cosine top-k, an exact encode cache, async Blueprint nodes,
 and an editor bake and validate. Win64.
 
